@@ -1,25 +1,14 @@
-import org.junit.jupiter.api.BeforeEach;
+package tests;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
-import pages.SushiwokPage;
 
 import java.util.stream.Stream;
 
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
-
-
 @DisplayName("Класс с параметризованными веб-тестами")
 public class SushiwokMenuTest extends TestBase {
-    SushiwokPage sushiwokPage = new SushiwokPage();
-
-    @BeforeEach void setUp() {
-        sushiwokPage.openPage();
-    }
 
     @ParameterizedTest(name = "Пункт меню {0} должен отображаться в навигации")
     @DisplayName("Отображение пунктов меню в панели навигации вверху")
@@ -31,25 +20,21 @@ public class SushiwokMenuTest extends TestBase {
             "ЗАКУСКИ",
             "КОМБО"
     })
-
     void displayMenuItemsTopNavbar(String expectedMenuItem) {
-        $(".navigation-container").shouldHave(text(expectedMenuItem));
+        sushiwokPage.shouldDisplayMenuItem(expectedMenuItem);
     }
 
     @ParameterizedTest(name = "Клик по {0} -> скролл к заголовку {0}")
     @DisplayName("Переход по пунктам навигации (скролл к заголовку)")
     @MethodSource("navItemsProvider")
     void navigationScrollsToCorrectHeader(NavItem navItem) {
-        // Кликаем по пункту меню
-        $(".navigation-container").find(byText(navItem.name)).click();
-
-        // Проверяем, что заголовок с нужным текстом виден на странице
-        $$(".products-list__header")
-                .findBy(text(navItem.expectedTitle))
-                .shouldBe(visible);
+        sushiwokPage
+                .clickNavigationItem(navItem.name())
+                .shouldDisplayProductHeader(navItem.expectedTitle());
     }
 
-    record NavItem(String name, String expectedTitle) {}
+    record NavItem(String name, String expectedTitle) {
+    }
 
     static Stream<NavItem> navItemsProvider() {
         return Stream.of(
