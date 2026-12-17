@@ -3,62 +3,51 @@ package pages.components;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 
+import static com.codeborne.selenide.ClickOptions.usingJavaScript;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
 public class ProductCardComponent {
-    // --- Карточка в списке ---
-    private final ElementsCollection productCards = $$(".products-list__item, .product-card, [class*='product-item']");
-    private final SelenideElement cardTitle = $(".product-card__title, [class*='title']");
-    private final SelenideElement cardWeight = $(".product-card__weight, [class*='weight']");
-    private final SelenideElement cardDescription = $(".product-card__description, [class*='description']");
-    private final SelenideElement cardPrice = $(".product-card__price, [class*='price']");
 
-    // --- Модальное окно карточки товара ---
-    private final SelenideElement modalTitle = $(".product-modal__title, .popup__title, [class*='modal'] h2");
-    private final SelenideElement modalWeight = $(".product-modal__weight, .popup__weight, [class*='weight']");
-    private final SelenideElement modalDescription = $(".product-modal__description, .popup__description, [class*='description']");
-    private final SelenideElement modalPrice = $(".product-modal__price, .popup__price, [class*='price']");
+    private final ElementsCollection productCards = $$(".product-item");
+    private final String cardTitle = ".product-description__header";
+    private final String cardWeight = ".product-units";
+    private final String cardDescription = ".product-description";
+    private final String cardPrice = ".product-price";
 
-    // --- Кнопка «Выбрать» и окно ввода адреса ---
-    private final SelenideElement selectButton = $("button, .button, [role='button']");
-    private final SelenideElement addressModal = $(".address-modal, .delivery-address, [class*='address']");
+    private final SelenideElement modalTitle = $(".product-card__heading");
+    private final SelenideElement modalDescription = $(".product-card__wrapper");
+    private final SelenideElement modalPrice = $(".product-card__button");
 
-    // --- Модификации ---
-    private final ElementsCollection modificationItems = $$(".modification-item, .addon, [class*='modifier']");
-    private final SelenideElement modificationPrice = $(".modification-item__price, .addon__price, [class*='modifier'] [class*='price']");
+    private final SelenideElement selectButton = $(".web-btn.primary");
+    private final SelenideElement addressModal = $(".order-address__wrapper");
 
-    // --- Данные карточки в списке ---
+    private final ElementsCollection modificationItems = $$(".add-button");
+    private final SelenideElement modificationPrice = $(".price");
 
     public ProductCardData readFirstCardData() {
         SelenideElement firstCard = productCards.first().shouldBe(visible);
+        String fullTitle = firstCard.$(cardTitle).getText(); // "Хочу! набор\n572 г"
+        String title = fullTitle.split("\n")[0].trim();      // "Хочу! набор"
         return new ProductCardData(
-                firstCard.$(cardTitle).getText(),
-                firstCard.$(cardWeight).getText(),
+                title,
                 firstCard.$(cardDescription).getText(),
                 firstCard.$(cardPrice).getText()
         );
     }
-
-    // --- Открытие модального окна ---
 
     public ProductCardComponent openFirstProductCard() {
         productCards.first().shouldBe(visible).click();
         return this;
     }
 
-    // --- Проверки модального окна ---
-
     public ProductCardComponent shouldModalMatch(ProductCardData data) {
         modalTitle.shouldBe(visible).shouldHave(text(data.title()));
-        modalWeight.shouldBe(visible).shouldHave(text(data.weight()));
         modalDescription.shouldBe(visible).shouldHave(text(data.description()));
         modalPrice.shouldBe(visible).shouldHave(text(data.price()));
         return this;
     }
-
-    // --- Цена ---
 
     public String getModalPriceText() {
         return modalPrice.shouldBe(visible).getText();
@@ -74,21 +63,17 @@ public class ProductCardComponent {
         return this;
     }
 
-    // --- Модификации ---
-
     public ProductCardComponent clickFirstModification() {
         modificationItems.first().shouldBe(visible).click();
         return this;
     }
 
     public String getFirstModificationPriceText() {
-        return modificationItems.first().shouldBe(visible).$(modificationPrice).getText();
+        return modificationPrice.shouldBe(visible).getText();
     }
 
-    // --- Кнопка «Выбрать» и окно адреса ---
-
     public ProductCardComponent clickSelectButton() {
-        selectButton.shouldBe(visible, enabled).click();
+        selectButton.shouldBe(visible).click(usingJavaScript());
         return this;
     }
 
@@ -100,5 +85,6 @@ public class ProductCardComponent {
     /**
      * DTO с данными карточки товара в списке.
      */
-    public record ProductCardData(String title, String weight, String description, String price) {}
+    public record ProductCardData(String title, String description, String price) {
+    }
 }

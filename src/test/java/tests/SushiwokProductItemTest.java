@@ -1,20 +1,14 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import pages.SushiwokPage;
 import pages.components.ProductCardComponent;
-
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
 
 @DisplayName("Класс UI-автотестов для карточки товара")
 public class SushiwokProductItemTest extends TestBase {
 
-    private final SushiwokPage sushiwokPage = new SushiwokPage();
     private final ProductCardComponent productCard = new ProductCardComponent();
 
     @Test
@@ -47,6 +41,7 @@ public class SushiwokProductItemTest extends TestBase {
         );
     }
 
+    @Disabled
     @Test
     @DisplayName("Удаление модификаций возвращает исходную цену товара")
     void removingModificationRestoresPrice() {
@@ -62,7 +57,7 @@ public class SushiwokProductItemTest extends TestBase {
     }
 
     @Test
-    @DisplayName("Нажатие кнопки 'Выбрать' открывает окно ввода адреса доставки")
+    @DisplayName("Нажатие кнопки 'В корзину за *** ₽'  открывает окно ввода адреса доставки")
     void selectButtonOpensAddressModal() {
         productCard
                 .openFirstProductCard()

@@ -1,15 +1,10 @@
 package tests;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import pages.SushiwokPage;
 
-import static com.codeborne.selenide.CollectionCondition.size;
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
-import static tests.TestData.*;
+import static tests.TestData.EXISTING_PRODUCT;
+import static tests.TestData.NON_EXISTING_PRODUCT;
 
 @DisplayName("Класс UI-автотестов для функции поиска")
 public class SushiwokSearchTest extends TestBase {

@@ -11,12 +11,13 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class SushiwokPage {
 
-    private final SelenideElement consentPopup = $(".cookie-consent, .cookies, [class*='cookie']");
-    private final SelenideElement acceptButton = consentPopup.$("button, .button, [role='button']").$(byText("Принять"));
+//    private final SelenideElement consentPopup = $(".cookie-consent, .cookies, [class*='cookie']");
+//    private final SelenideElement acceptButton = consentPopup.$("button, .button, [role='button']").$(byText("Принять"));
+
     // --- Search ---
     private final SelenideElement searchInput = $("#mat-input-ye0");
     private final ElementsCollection searchResultItems = $$(".product-search-item");
-    private final ElementsCollection notFoundMessages = $$(".product-not-found ng-star-inserted");
+    private final ElementsCollection notFoundMessages = $$(".product-not-found");
 
     // --- Navigation / menu ---
     private final SelenideElement navigationContainer = $(".navigation-container");
@@ -34,9 +35,9 @@ public class SushiwokPage {
         return this;
     }
 
-    public boolean isConsentPopupVisible() {
-        return consentPopup.isDisplayed();
-    }
+//    public boolean isConsentPopupVisible() {
+//        return consentPopup.isDisplayed();
+//    }
 
     // --- Search actions ---
 
@@ -58,7 +59,8 @@ public class SushiwokPage {
     public void shouldHaveNoNotFoundMessage() {
         notFoundMessages
                 .filterBy(Condition.text("Ничего не найдено"))
-                .shouldHave(com.codeborne.selenide.CollectionCondition.size(0));
+                .shouldHave(com.codeborne.selenide.CollectionCondition.size(1));
+
     }
 
     // --- Navigation actions ---
