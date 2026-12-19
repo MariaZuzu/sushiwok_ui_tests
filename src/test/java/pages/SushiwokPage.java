@@ -1,10 +1,10 @@
 package pages;
 
+import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import pages.components.ProductCardComponent;
 
 import static com.codeborne.selenide.Configuration.baseUrl;
 import static com.codeborne.selenide.Selectors.byText;
@@ -18,12 +18,6 @@ public class SushiwokPage {
 
     private final SelenideElement navigationContainer = $(".navigation-container");
     private final ElementsCollection productHeaders = $$(".products-list__header");
-
-//    private final ProductCardComponent productCard = new ProductCardComponent();
-//
-//    public ProductCardComponent productCard() {
-//        return productCard;
-//    }
 
     public SushiwokPage openPage() {
         open(baseUrl);
@@ -49,11 +43,10 @@ public class SushiwokPage {
     }
 
     @Step("Отображение сообщения 'Ничего не найдено' в результатах поиска")
-    public void shouldHaveNoNotFoundMessage() {
+    public void shouldHaveNotFoundMessage(String expectedText) {
         notFoundMessages
-                .filterBy(Condition.text("Ничего не найдено"))
-                .shouldHave(com.codeborne.selenide.CollectionCondition.size(1));
-
+                .filterBy(Condition.text(expectedText))
+                .shouldHave(CollectionCondition.size(1));
     }
 
     public void shouldDisplayMenuItem(String expectedMenuItem) {

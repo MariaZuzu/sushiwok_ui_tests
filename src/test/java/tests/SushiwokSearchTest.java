@@ -3,8 +3,7 @@ package tests;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static tests.TestData.EXISTING_PRODUCT;
-import static tests.TestData.NON_EXISTING_PRODUCT;
+import static data.TestData.*;
 
 @DisplayName("Класс UI-автотестов для функции поиска")
 public class SushiwokSearchTest extends TestBase {
@@ -22,7 +21,7 @@ public class SushiwokSearchTest extends TestBase {
     void shouldNotFindNonExistingProduct() {
         sushiwokPage
                 .searchFor(NON_EXISTING_PRODUCT)
-                .shouldHaveNoNotFoundMessage();
+                .shouldHaveNotFoundMessage(NOT_FOUND_MESSAGE);
     }
 }
 
