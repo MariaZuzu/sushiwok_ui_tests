@@ -6,7 +6,6 @@
 ## Содержание:
 
 - [Технологии и инструменты](#tools)
-- [Тестовое покрытие](#cases)
 - [Локальный запуск тестов](#localrun)
 - [Запуск тестов в Jenkins](#remoterun)
 - [Allure отчёт](#report)
@@ -51,7 +50,7 @@ gradle clean test -Denv=local
 
 <a id="remoterun"></a>
 
-## Запуск тестов в [Jenkins](https://jenkins.autotests.cloud/job/C24-tarabne-maxidom_ui_tests/)
+## Запуск тестов в [Jenkins](https://jenkins.qa.guru/job/zuuma2317_sushiwok_ui_tests/)
 Для запуска тестов в Jenkins нужно нажать на кнопку Build Now в соответствующей сборке
 
 <p align="center">
@@ -60,7 +59,7 @@ gradle clean test -Denv=local
 
 <a id="report"></a>
 
-## [Allure отчёт](https://jenkins.autotests.cloud/job/C24-tarabne-maxidom_ui_tests/allure/)
+## [Allure отчёт](http://192.168.0.133:49982/index.html)
 ### Графики
 
 <p align="center">

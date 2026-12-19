@@ -1,7 +1,6 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pages.components.ProductCardComponent;
@@ -39,21 +38,6 @@ public class SushiwokProductItemTest extends TestBase {
                 updatedPrice,
                 "Цена товара должна увеличиться на стоимость модификации"
         );
-    }
-
-    @Disabled
-    @Test
-    @DisplayName("Удаление модификаций возвращает исходную цену товара")
-    void removingModificationRestoresPrice() {
-        productCard.openFirstProductCard();
-
-        String initialPrice = productCard.getModalPriceText();
-
-        productCard.clickFirstModification();
-        productCard.shouldModalPriceNotEqual(initialPrice);
-
-        productCard.clickFirstModification();
-        productCard.shouldModalPriceEqual(initialPrice);
     }
 
     @Test

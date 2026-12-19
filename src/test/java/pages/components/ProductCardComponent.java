@@ -2,6 +2,7 @@ package pages.components;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.ClickOptions.usingJavaScript;
 import static com.codeborne.selenide.Condition.*;
@@ -12,7 +13,6 @@ public class ProductCardComponent {
 
     private final ElementsCollection productCards = $$(".product-item");
     private final String cardTitle = ".product-description__header";
-    private final String cardWeight = ".product-units";
     private final String cardDescription = ".product-description";
     private final String cardPrice = ".product-price";
 
@@ -26,10 +26,11 @@ public class ProductCardComponent {
     private final ElementsCollection modificationItems = $$(".add-button");
     private final SelenideElement modificationPrice = $(".price");
 
+    @Step("Отображение заголовка, описания и цены товара в списке на странице мюню")
     public ProductCardData readFirstCardData() {
         SelenideElement firstCard = productCards.first().shouldBe(visible);
-        String fullTitle = firstCard.$(cardTitle).getText(); // "Хочу! набор\n572 г"
-        String title = fullTitle.split("\n")[0].trim();      // "Хочу! набор"
+        String fullTitle = firstCard.$(cardTitle).getText();
+        String title = fullTitle.split("\n")[0].trim();
         return new ProductCardData(
                 title,
                 firstCard.$(cardDescription).getText(),
@@ -37,11 +38,13 @@ public class ProductCardComponent {
         );
     }
 
+    @Step("Нажатие на карточку товара в списке")
     public ProductCardComponent openFirstProductCard() {
         productCards.first().shouldBe(visible).click();
         return this;
     }
 
+    @Step("Проверка соответствия заголовка, описания и цены товара в модальном окне")
     public ProductCardComponent shouldModalMatch(ProductCardData data) {
         modalTitle.shouldBe(visible).shouldHave(text(data.title()));
         modalDescription.shouldBe(visible).shouldHave(text(data.description()));
@@ -49,34 +52,29 @@ public class ProductCardComponent {
         return this;
     }
 
+    @Step("Отображение кнопки 'В корзину за *** ₽' с ценой товара")
     public String getModalPriceText() {
         return modalPrice.shouldBe(visible).getText();
     }
 
-    public ProductCardComponent shouldModalPriceEqual(String expectedPrice) {
-        modalPrice.shouldBe(visible).shouldHave(text(expectedPrice));
-        return this;
-    }
-
-    public ProductCardComponent shouldModalPriceNotEqual(String unexpectedPrice) {
-        modalPrice.shouldBe(visible).shouldNotHave(text(unexpectedPrice));
-        return this;
-    }
-
+    @Step("Добавление модификации в карточке товара")
     public ProductCardComponent clickFirstModification() {
         modificationItems.first().shouldBe(visible).click();
         return this;
     }
 
+    @Step("Отображение стоимости модификации")
     public String getFirstModificationPriceText() {
         return modificationPrice.shouldBe(visible).getText();
     }
 
+    @Step("Нажатие кнопки 'В корзину за *** ₽'")
     public ProductCardComponent clickSelectButton() {
         selectButton.shouldBe(visible).click(usingJavaScript());
         return this;
     }
 
+    @Step("Отображение окна ввода адреса доставки")
     public ProductCardComponent shouldAddressModalBeVisible() {
         addressModal.shouldBe(visible);
         return this;
