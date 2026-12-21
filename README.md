@@ -122,12 +122,8 @@ gradle clean test -Denv=local
 <a id="video"></a>
 
 ## Видео с примером запуска тестов в Selenoid
-В Allure отчёте к каждому тесту прикладываются скриншот с последнего шага, и видео прохождения теста. Примеры таких видео:
+В Allure отчёте к каждому тесту прикладываются скриншот с последнего шага, и видео прохождения теста. Пример такого видео:
 
 <p align="center">
 <img src="images/video/video1.gif " width="1000">
-</p>
-
-<p align="center">
-<img src="images/video/video2.gif" width="1000">
 </p>
