@@ -125,5 +125,5 @@ gradle clean test -Denv=local
 В Allure отчёте к каждому тесту прикладываются скриншот с последнего шага, и видео прохождения теста. Пример такого видео:
 
 <p align="center">
-<img src="images/video/video1.gif " width="1000">
+<img src="images/video/video1.mp4 " width="1000">
 </p>
