@@ -95,7 +95,7 @@ gradle clean test -Denv=local
 
 <a id="testops"></a>
 
-[//]: # (## Интеграция с [Allure TestOps]&#40;https://allure.qa.guru/project/5484/test-cases?treeId=10711;)
+## Интеграция с [Allure TestOps](https://allure.qa.guru/project/5484/test-cases?treeId=10711;
 
 <p align="center">
 <img src="images/screenshots/screen4.png">
