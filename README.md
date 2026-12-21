@@ -103,7 +103,7 @@ gradle clean test -Denv=local
 
 <a id="jira"></a>
 
-## Интеграция с [Jira](https://jira.autotests.cloud/browse/HOMEWORK-1210)
+## Интеграция с [Jira](https://jira.qa.guru/browse/MUL-110)
 
 <p align="center">
 <img src="images/screenshots/screen5.png">
