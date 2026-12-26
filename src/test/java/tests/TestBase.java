@@ -5,31 +5,22 @@ import helpers.Attach;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.openqa.selenium.chrome.ChromeOptions;
 import pages.SushiwokPage;
-
-import java.util.Map;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public class TestBase {
 
         @BeforeAll static void beforeAll() {
-        Configuration.browserSize = "1920x1080";
-        Configuration.browser = "chrome";
-        Configuration.baseUrl = "https://spb.sushiwok.ru/";
-        Configuration.remote = "https://user1:1234@selenoid.qa.guru/wd/hub";
-        Configuration.timeout = 10000;
-            ChromeOptions chromeOptions = new ChromeOptions();
-            chromeOptions.addArguments("--disable-dev-shm-usage", "--no-sandbox");
-            chromeOptions.setCapability("se:cdpEnabled", false);
-            chromeOptions.setCapability("selenoid:options", Map.of(
-                    "enableVNC", true,
-                    "enableVideo", true
-            ));
-            Configuration.browserCapabilities = chromeOptions;
-//            Configuration.remote = "https://selenoid.qa.guru/wd/hub";
+            Configuration.browser = System.getProperty("browser", "chrome");
+            Configuration.browserVersion = System.getProperty("browserVersion", "148.0");
+            Configuration.browserSize = System.getProperty("windowSize", "1920x1080");
+            Configuration.baseUrl = System.getProperty("baseUrl", "https://spb.sushiwok.ru/");
+            Configuration.remote = System.getProperty("remote");
+            Configuration.timeout = 10000;
+           Configuration.remote = "https://selenoid.qa.guru/wd/hub";
     }
+
     SushiwokPage sushiwokPage = new SushiwokPage();
 
     @BeforeEach
