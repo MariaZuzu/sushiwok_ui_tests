@@ -13,7 +13,7 @@ public class TestBase {
 
         @BeforeAll static void beforeAll() {
             Configuration.browser = System.getProperty("browser", "chrome");
-            Configuration.browserVersion = System.getProperty("browserVersion", "148.0");
+            Configuration.browserVersion = System.getProperty("browserVersion", "160.0");
             Configuration.browserSize = System.getProperty("windowSize", "1920x1080");
             Configuration.baseUrl = System.getProperty("baseUrl", "https://spb.sushiwok.ru/");
             Configuration.remote = System.getProperty("remote");
